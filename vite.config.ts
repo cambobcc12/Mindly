@@ -121,6 +121,14 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
     preview: {
+          preview: {
+      allowedHosts: [
+        'mindly-pna5.onrender.com',
+        'rokika.shop',
+        'www.rokika.shop',
+      ],
+    },
+
       allowedHosts: ['mindly-pna5.onrender.com'],
     },
   };
