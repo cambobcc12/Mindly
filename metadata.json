@@ -1,0 +1,6 @@
+{
+  "name": "Sastra — សាស្ត្រា",
+  "description": "វេទិកាចែករំលែកមេរៀន ឯកសារ ព័ត៌មាន និងរូបភាពពីរភាសា (ខ្មែរ និង English)។ A bilingual academic and editorial hub for sharing lessons, documents, articles, and photo galleries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

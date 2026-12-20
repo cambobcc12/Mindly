@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "A community-published or pending educational lesson, document, article, photo essay, or video.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["lesson", "document", "article", "photo", "video"],
+          "description": "Format of the publication."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "it", "school", "community", "culture"],
+          "description": "Primary subject area including Khmer civilization."
+        },
+        "titleKm": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "summaryKm": { "type": "string", "maxLength": 500 },
+        "summaryEn": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^(https://[^\\s]+|/src/assets/images/[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)|)$"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^(https://[^\\s]+|)$"
+        },
+        "galleryUrls": {
+          "type": "array",
+          "description": "Up to 8 validated image URLs."
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^(https://[^\\s]+|)$"
+        },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentType": {
+          "type": "string",
+          "enum": ["NONE", "PDF", "DOCX", "SLIDES", "LINK"]
+        },
+        "attachmentSizeLabel": { "type": "string", "maxLength": 40 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["none", "beginner", "intermediate", "advanced"]
+        },
+        "readTimeMinutes": { "type": "number" },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "authorIsOwner": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["published", "pending", "rejected", "draft"]
+        },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type",
+        "category",
+        "titleKm",
+        "titleEn",
+        "summaryKm",
+        "summaryEn",
+        "body",
+        "coverImageUrl",
+        "videoUrl",
+        "galleryUrls",
+        "attachmentUrl",
+        "attachmentName",
+        "attachmentType",
+        "attachmentSizeLabel",
+        "difficulty",
+        "readTimeMinutes",
+        "authorId",
+        "authorName",
+        "authorPhotoUrl",
+        "authorIsOwner",
+        "status",
+        "reviewNote",
+        "commentCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A reader discussion comment attached to a published post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "authorIsOwner": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorPhotoUrl", "authorIsOwner", "text", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public contributor profile without PII.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "socialLinks": {
+          "type": "array",
+          "description": "Up to 12 HTTPS social or website links detected by platform.",
+          "items": { "type": "string", "maxLength": 1000, "pattern": "^https://[^\\s]+" }
+        },
+        "isOwner": { "type": "boolean" },
+        "accountRole": { "type": "string", "enum": ["student", "teacher"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "photoUrl", "bio", "isOwner", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A teacher-created video course with ordered lessons, thumbnails, free/paid flags, and moderation status.",
+      "type": "object",
+      "properties": {
+        "titleKm": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "summaryKm": { "type": "string", "maxLength": 600 },
+        "summaryEn": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "enum": ["general", "it", "school", "community", "culture"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "priceUsd": { "type": "number" },
+        "isFree": { "type": "boolean" },
+        "episodes": { "type": "array", "description": "Up to 40 ordered lesson episodes." },
+        "teacherId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "teacherPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "teacherIsOwner": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "pending", "rejected", "draft"] },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleKm", "titleEn", "summaryKm", "summaryEn", "category",
+        "thumbnailUrl", "priceUsd", "isFree", "episodes",
+        "teacherId", "teacherName", "teacherPhotoUrl", "teacherIsOwner",
+        "status", "reviewNote", "createdAt", "updatedAt"
+      ]
+    },
+    "CourseProgress": {
+      "title": "CourseProgress",
+      "description": "User-private course watching progress and last watched episode.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedEpisodeIds": { "type": "array" },
+        "lastEpisodeId": { "type": "string", "maxLength": 128 },
+        "lastWatchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "completedEpisodeIds", "lastEpisodeId", "lastWatchedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII and preferences isolated from public collections.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "locale": { "type": "string", "enum": ["km", "en"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "locale", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A user's saved post reference.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "OwnerVault": {
+      "title": "OwnerVault",
+      "description": "Owner-only PBKDF2-SHA256 salted passcode hash and anti-brute-force lockout state.",
+      "type": "object",
+      "properties": {
+        "saltHex": { "type": "string", "maxLength": 128 },
+        "hashHex": { "type": "string", "maxLength": 128 },
+        "iterations": { "type": "number" },
+        "failedAttempts": { "type": "number" },
+        "lockedUntilMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saltHex", "hashHex", "iterations", "failedAttempts", "lockedUntilMs", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted moderation role marker managed out-of-band.",
+      "type": "object",
+      "properties": { "active": { "type": "boolean" } },
+      "required": ["active"]
+    },
+    "SeedState": {
+      "title": "SeedState",
+      "description": "One-time sentinel document tracking sample content initialization.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Published posts are publicly readable; regular user submissions start as pending until approved by the Owner."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Discussion comments under a published post."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Teacher-created courses with ordered video episodes."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profile info for contributors."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-only PII (email) and locale preference."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Owner-only saved bookmarks."
+    },
+    "/users/{userId}/courseProgress/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseProgress" },
+      "description": "User-private course episode watch progress."
+    },
+    "/ownerSecurity/{docId}": {
+      "schema": { "$ref": "#/entities/OwnerVault" },
+      "description": "Owner-exclusive PBKDF2 passcode hash and lockout record."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server/admin-provisioned moderator flags."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedState" },
+      "description": "Sentinel state preventing duplicate sample seeding."
+    }
+  }
+}
