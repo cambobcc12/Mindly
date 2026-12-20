@@ -133,3 +133,10 @@ export default defineConfig(() => {
     },
   };
 });
+    preview: {
+      allowedHosts: [
+        'mindly-pna5.onrender.com',
+        'rokika.shop',
+        'www.rokika.shop',
+      ],
+    },
